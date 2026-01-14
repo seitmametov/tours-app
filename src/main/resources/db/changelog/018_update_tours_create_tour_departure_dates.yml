@@ -1,0 +1,50 @@
+databaseChangeLog:
+  - changeSet:
+      id: 19
+      author: devbaktiyarov
+      changes:
+
+        - addColumn:
+            tableName: tours
+            columns:
+              - column:
+                  name: region
+                  type: VARCHAR(255)
+              - column:    
+                  name: image_name
+                  type: VARCHAR(255)    
+
+        - dropColumn:
+            columnName: departure_date
+            tableName: tours
+
+        - createTable:
+            tableName: tour_departure_dates
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: tour_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: departure_date_time
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: tour_departure_dates
+            baseColumnNames: tour_id
+            referencedTableName: tours
+            referencedColumnNames: id
+            constraintName: fk_departure_dates_tour
+            onDelete: CASCADE

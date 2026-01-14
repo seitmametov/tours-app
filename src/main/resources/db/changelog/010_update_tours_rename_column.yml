@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 10
+      author: devbaktiyarov
+      changes:
+        - renameColumn:
+            tableName: tours
+            oldColumnName: gather_point
+            newColumnName: meeting_point
+            columnDataType: varchar(255)
+      
+        - modifyDataType:
+            tableName: tours
+            columnName: price
+            newDataType: decimal(20,2)
+        
+      

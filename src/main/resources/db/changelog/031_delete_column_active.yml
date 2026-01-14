@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 31
+      author: devbaktiyarov
+      changes:
+        - dropColumn:
+            columnName: active
+            tableName: promo_codes

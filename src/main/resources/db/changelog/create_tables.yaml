@@ -1,0 +1,259 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: bookings
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+              - column:
+                  name: user_id
+                  type: bigint
+              - column:
+                  name: tour_id
+                  type: bigint
+              - column:
+                  name: status
+                  type: varchar(255)
+              - column:
+                  name: price
+                  type: integer
+              - column:
+                  name: date_created
+                  type: timestamp
+            constraints:
+              - primaryKey:
+                  columnNames: id
+                  constraintName: pk_bookings
+              - foreignKeyConstraint:
+                  baseColumnNames: user_id
+                  baseTableName: bookings
+                  constraintName: fk_bookings_user
+                  referencedColumnNames: id
+                  referencedTableName: users
+              - foreignKeyConstraint:
+                  baseColumnNames: tour_id
+                  baseTableName: bookings
+                  constraintName: fk_bookings_tour
+                  referencedColumnNames: id
+                  referencedTableName: tours
+
+  - changeSet:
+      id: 2
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: contact_requests
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+              - column:
+                  name: full_name
+                  type: varchar(255)
+              - column:
+                  name: phone_number
+                  type: varchar(255)
+              - column:
+                  name: email
+                  type: varchar(255)
+              - column:
+                  name: comment
+                  type: text
+            constraints:
+              - primaryKey:
+                  columnNames: id
+                  constraintName: pk_contact_requests
+
+  - changeSet:
+      id: 3
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: payments
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+              - column:
+                  name: booking_id
+                  type: bigint
+              - column:
+                  name: amount
+                  type: integer
+              - column:
+                  name: status
+                  type: varchar(255)
+              - column:
+                  name: date_created
+                  type: timestamp
+            constraints:
+              - primaryKey:
+                  columnNames: id
+                  constraintName: pk_payments
+              - foreignKeyConstraint:
+                  baseColumnNames: booking_id
+                  baseTableName: payments
+                  constraintName: fk_payments_booking
+                  referencedColumnNames: id
+                  referencedTableName: bookings
+
+  - changeSet:
+      id: 4
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: reviews
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+              - column:
+                  name: user_id
+                  type: bigint
+              - column:
+                  name: rating
+                  type: float
+              - column:
+                  name: comment
+                  type: text
+              - column:
+                  name: date_created
+                  type: timestamp
+              - column:
+                  name: date_updated
+                  type: timestamp
+            constraints:
+              - primaryKey:
+                  columnNames: id
+                  constraintName: pk_reviews
+              - foreignKeyConstraint:
+                  baseColumnNames: user_id
+                  baseTableName: reviews
+                  constraintName: fk_reviews_user
+                  referencedColumnNames: id
+                  referencedTableName: users
+
+  - changeSet:
+      id: 5
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: roles
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+              - column:
+                  name: name
+                  type: varchar(255)
+            constraints:
+              - primaryKey:
+                  columnNames: id
+                  constraintName: pk_roles
+
+  - changeSet:
+      id: 6
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: tours
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+              - column:
+                  name: author_id
+                  type: bigint
+              - column:
+                  name: title
+                  type: varchar(255)
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: price
+                  type: integer
+              - column:
+                  name: duration
+                  type: smallint
+              - column:
+                  name: places_left
+                  type: tinyint
+              - column:
+                  name: gather_point
+                  type: varchar(255)
+              - column:
+                  name: age_limit
+                  type: tinyint
+              - column:
+                  name: departure_date
+                  type: timestamp
+              - column:
+                  name: date_created
+                  type: timestamp
+              - column:
+                  name: date_updated
+                  type: timestamp
+            constraints:
+              - primaryKey:
+                  columnNames: id
+                  constraintName: pk_tours
+              - foreignKeyConstraint:
+                  baseColumnNames: author_id
+                  baseTableName: tours
+                  constraintName: fk_tours_user
+                  referencedColumnNames: id
+                  referencedTableName: users
+
+  - changeSet:
+      id: 7
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+              - column:
+                  name: nickname
+                  type: varchar(255)
+              - column:
+                  name: name
+                  type: varchar(255)
+              - column:
+                  name: email
+                  type: varchar(255)
+              - column:
+                  name: phone_number
+                  type: varchar(255)
+              - column:
+                  name: password
+                  type: varchar(255)
+              - column:
+                  name: enabled
+                  type: boolean
+              - column:
+                  name: role_id
+                  type: bigint
+            constraints:
+              - primaryKey:
+                  columnNames: id
+                  constraintName: pk_users
+              - foreignKeyConstraint:
+                  baseColumnNames: role_id
+                  baseTableName: users
+                  constraintName: fk_users_role
+                  referencedColumnNames: id
+                  referencedTableName: roles

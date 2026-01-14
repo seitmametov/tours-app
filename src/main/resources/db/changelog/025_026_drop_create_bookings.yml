@@ -1,0 +1,78 @@
+databaseChangeLog:
+  - changeSet:
+      id: 25
+      author: devbaktiyarov
+      changes:
+        - dropTable:
+            tableName: bookings
+            cascadeConstraints: true
+
+  - changeSet:
+      id: 26
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: bookings
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: tour_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: departure_date_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: number_of_people
+                  type: INT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP   
+
+        - addForeignKeyConstraint:
+            baseTableName: bookings
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_bookings_user
+
+        - addForeignKeyConstraint:
+            baseTableName: bookings
+            baseColumnNames: tour_id
+            referencedTableName: tours
+            referencedColumnNames: id
+            constraintName: fk_bookings_tour
+
+        - addForeignKeyConstraint:
+            baseTableName: bookings
+            baseColumnNames: departure_date_id
+            referencedTableName: tour_departure_dates
+            referencedColumnNames: id
+            constraintName: fk_bookings_departure_date

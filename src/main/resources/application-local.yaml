@@ -1,0 +1,46 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    baseline-on-migrate: true
+    enabled: true
+    locations: classpath:db/migration
+  messages:
+    basename: messages
+    encoding: UTF-8
+
+jwt:
+  token:
+    secret: ${JWT_SECRET}
+    accessTokenExpiration: ${JWT_ACCESS_TOKEN_EXPIRE}
+    refreshToken: ${JWT_REFRESH_TOKEN_EXPIRE}
+
+minio:
+  bucket: ${MINIO_BUCKETS}
+  url: ${MINIO_URL}
+  accessKey: ${MINIO_ACCESS_KEY}
+  secretKey: ${MINIO_SECRET_KEY}
+
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
+
+mail:
+  host: ${MAIL_HOST}
+  port: ${MAIL_PORT}
+  username: ${MAIL_USERNAME}
+  password: ${MAIL_PASSWORD}
+  properties:
+    mail:
+      smtp:
+        auth: true
+        starttls:

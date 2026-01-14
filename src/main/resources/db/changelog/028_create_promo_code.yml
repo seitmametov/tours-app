@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 28
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: promo_codes
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    autoIncrement: true
+              - column:
+                  name: code
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: discount_percent
+                  type: double
+              - column:
+                  name: valid_from
+                  type: datetime
+              - column:
+                  name: valid_to
+                  type: datetime
+              - column:
+                  name: active
+                  type: boolean

@@ -1,0 +1,67 @@
+databaseChangeLog:
+  - changeSet:
+      id: 21
+      author: devbaktiyarov
+      changes:
+        - addColumn:
+            tableName: tours
+            columns:
+              - column:
+                  name: average_rating
+                  type: double precision
+                  defaultValueNumeric: 0.0
+              - column:
+                  name: rating_count
+                  type: int
+                  defaultValueNumeric: 0
+  - changeSet:
+      id: 22
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: tour_ratings
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: bigint
+              - column:
+                  name: tour_id
+                  type: bigint
+              - column:
+                  name: rating
+                  type: int
+              - column:
+                  name: comment
+                  type: text
+              - column:
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+        - addForeignKeyConstraint:
+            baseTableName: tour_ratings
+            baseColumnNames: user_id
+            constraintName: fk_tour_rating_user
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: tour_ratings
+            baseColumnNames: tour_id
+            constraintName: fk_tour_rating_tour
+            referencedTableName: tours
+            referencedColumnNames: id
+            onDelete: CASCADE
+

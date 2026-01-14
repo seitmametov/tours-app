@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 11
+      author: devbaktiyarov
+      changes:
+       - addColumn:
+          tableName: tours
+          columns:
+            - column:
+                name: guide_included
+                type: boolean
+                defaultValueBoolean: false
+            - column:
+                name: with_accommodation
+                type: boolean
+                defaultValueBoolean: false
+            - column:
+                name: with_food
+                type: boolean
+                defaultValueBoolean: false
+            - column:
+                name: max_group_size
+                type: smallint
+            - column:
+                name: difficulty
+                type: varchar(50)

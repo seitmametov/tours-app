@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 17
+      author: devbaktiyarov
+      changes:
+        - dropNotNullConstraint:
+            tableName: users
+            columnName: nickname
+            columnDataType: varchar(255)

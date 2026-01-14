@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 13
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: guide_details
+            columns:
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: languages
+                  type: VARCHAR(255)
+              - column:
+                  name: experience_years
+                  type: INT
+              - column:
+                  name: started_at
+                  type: DATE
+              - column:
+                  name: description
+                  type: VARCHAR(2000)
+
+        - addForeignKeyConstraint:
+            baseTableName: guide_details
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_guide_details_user

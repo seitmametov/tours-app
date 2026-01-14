@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 9
+      author: devbaktiyarov
+      changes:
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: verification_code
+                  type: varchar(255)
+                  defaultValue: null

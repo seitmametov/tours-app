@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 8
+      author: devbaktiyarov
+      changes:
+        - modifyDataType:
+            tableName: tours
+            columnName: places_left
+            newDataType: integer

@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  minio:
+    image: quay.io/minio/minio              # Официальный образ MinIO
+    container_name: minio-docker            # Название контейнера
+    ports:
+      - "9100:9000"                         # Локальный порт 9100 перенаправляется на 9000 (S3 API)
+      - "9101:9001"                         # Локальный порт 9101 перенаправляется на 9001 (Web UI)
+    environment:
+      MINIO_ROOT_USER: admin               # Логин администратора
+      MINIO_ROOT_PASSWORD: password        # Пароль администратора
+    volumes:
+      - minio-data:/data                   # Том для хранения данных
+    command: server /data --console-address ":9001"  # Запуск с консолью на порту 9001
+    restart: unless-stopped                # Автоперезапуск при сбое
+
+volumes:
+  minio-data:                              # Объявление тома

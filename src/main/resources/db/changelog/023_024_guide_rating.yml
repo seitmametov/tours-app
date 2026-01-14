@@ -1,0 +1,67 @@
+databaseChangeLog:
+  - changeSet:
+      id: 23
+      author: devbaktiyarov
+      changes:
+        - addColumn:
+            tableName: guide_details
+            columns:
+              - column:
+                  name: average_rating
+                  type: double precision
+                  defaultValueNumeric: 0.0
+              - column:
+                  name: rating_count
+                  type: int
+                  defaultValueNumeric: 0
+  - changeSet:
+      id: 24
+      author: devbaktiyarov
+      changes:
+        - createTable:
+            tableName: guide_ratings
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: bigint
+              - column:
+                  name: guide_id
+                  type: bigint
+              - column:
+                  name: rating
+                  type: int
+              - column:
+                  name: comment
+                  type: text
+              - column:
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+        - addForeignKeyConstraint:
+            baseTableName: guide_ratings
+            baseColumnNames: user_id
+            constraintName: fk_guide_rating_user
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: guide_ratings
+            baseColumnNames: guide_id
+            constraintName: fk_guide_rating_guide
+            referencedTableName: guide_details
+            referencedColumnNames: user_id
+            onDelete: CASCADE
+

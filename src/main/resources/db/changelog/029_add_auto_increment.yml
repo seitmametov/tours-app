@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 29
+      author: devbaktiyarov
+      changes:
+        - dropDefaultValue:
+            columnName: id
+            tableName: promo_codes
+        - addAutoIncrement:
+            tableName: promo_codes
+            columnName: id
+            columnDataType: BIGINT

@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 30
+      author: devbaktiyarov
+      changes:  
+        - addColumn:
+            tableName: bookings
+            columns:
+              - column:
+                  name: price
+                  type: decimal(10,2)
+                  constraints:
+                    defaultValueNumeric: 0.00
